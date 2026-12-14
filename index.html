@@ -1,1 +1,117 @@
+
+
 <!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muktafi Smart Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
+header{background:#087b48;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+.search{padding:15px}
+input{padding:12px;width:100%;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.banner{background:#d9f5e5;margin:10px;padding:22px;border-radius:12px}
+.banner h2{color:#087b48}
+h3{padding:0 15px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.product{background:white;border-radius:12px;padding:12px;text-align:center}
+.product .pic{font-size:55px;background:#f1f5f2;padding:15px;border-radius:10px}
+.price{color:#087b48;font-weight:bold}
+button{background:#087b48;color:white;border:0;padding:11px;border-radius:8px;width:100%;font-size:15px}
+.cart{background:white;margin:12px;padding:15px;border-radius:12px}
+footer{background:#123c2b;color:white;text-align:center;padding:20px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🛍️ MUKTAFI SMART SHOP</h2>
+<p>আপনার বিশ্বস্ত অনলাইন বাজার</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="পণ্য খুঁজুন..." oninput="showProducts()">
+</div>
+
+<div class="banner">
+<h2>স্বাগতম মুক্তাফি স্মার্ট শপে!</h2>
+<p>সারা বাংলাদেশে অনলাইন কেনাকাটার সহজ ঠিকানা।</p>
+</div>
+
+<h3>আমাদের পণ্যসমূহ</h3>
+<div class="products" id="products"></div>
+
+<div class="cart">
+<h3>🛒 আপনার শপিং কার্ট</h3>
+<div id="cart">এখনো কোনো পণ্য যোগ করেননি।</div>
+<h3 id="total">মোট: ৳০</h3>
+<h3>অর্ডারের তথ্য</h3>
+<input id="customer" placeholder="আপনার নাম">
+<br><br>
+<input id="phone" placeholder="মোবাইল নম্বর">
+<br><br>
+<input id="address" placeholder="সম্পূর্ণ ঠিকানা">
+<br><br>
+<button onclick="order()">অর্ডার নিশ্চিত করুন</button>
+</div>
+
+<footer>
+<h3>Muktafi Smart Shop</h3>
+<p>বাংলাদেশের অনলাইন মার্কেটপ্লেস</p>
+<p>© 2026 Muktafi Smart Shop</p>
+</footer>
+
+<script>
+const items=[
+{name:"চাল",price:70,emoji:"🍚"},
+{name:"সয়াবিন তেল",price:180,emoji:"🫗"},
+{name:"চিনি",price:130,emoji:"🧂"},
+{name:"ডাল",price:120,emoji:"🥣"},
+{name:"দুধ",price:90,emoji:"🥛"},
+{name:"সাবান",price:50,emoji:"🧼"},
+{name:"বিস্কুট",price:40,emoji:"🍪"},
+{name:"ফল",price:100,emoji:"🍎"}
+];
+let cart=[];
+function showProducts(){
+let q=document.getElementById("search").value;
+document.getElementById("products").innerHTML=
+items.filter(p=>p.name.includes(q)).map((p,i)=>
+`<div class="product">
+<div class="pic">${p.emoji}</div>
+<h3>${p.name}</h3>
+<p class="price">৳${p.price}</p>
+<button onclick="add('${p.name}')">কার্টে যোগ করুন</button>
+</div>`).join("");
+}
+function add(name){
+cart.push(name);
+showCart();
+}
+function showCart(){
+let total=0;
+let counts={};
+cart.forEach(n=>counts[n]=(counts[n]||0)+1);
+document.getElementById("cart").innerHTML=
+Object.keys(counts).map(n=>{
+let p=items.find(x=>x.name===n);
+total+=p.price*counts[n];
+return `<p>${n} × ${counts[n]} — ৳${p.price*counts[n]}</p>`;
+}).join("");
+document.getElementById("total").innerText="মোট: ৳"+total;
+}
+function order(){
+if(!cart.length){alert("আগে পণ্য কার্টে যোগ করুন");return;}
+let n=document.getElementById("customer").value;
+let p=document.getElementById("phone").value;
+let a=document.getElementById("address").value;
+if(!n||!p||!a){alert("সব তথ্য পূরণ করুন");return;}
+alert("ধন্যবাদ "+n+"! আপনার অর্ডারের তথ্য প্রস্তুত হয়েছে। বাস্তব অর্ডার গ্রহণের জন্য সার্ভার সংযোগ প্রয়োজন।");
+}
+showProducts();
+</script>
+</body>
+</html>
